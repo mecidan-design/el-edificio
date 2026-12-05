@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
 <title>El Edificio · Escape cartesiano</title>
 <style>
@@ -1359,9 +1359,9 @@ html body.uib.celu #marco#marco{
   overflow-x:hidden;
 }
 @media (max-width:699px){
-  html body.uib #marco#marco{width:100% !important; height:auto !important; margin:0; overflow-x:hidden}
-  html body.uib #marco #escena{width:100% !important}
-  html body.uib #marco > #franja{width:100% !important}
+  html body.uib.celu #marco#marco{width:100% !important; height:auto !important; margin:0; overflow-x:hidden}
+  html body.uib.celu #marco #escena{width:100% !important}
+  html body.uib.celu #marco > #franja{width:100% !important}
 }
 html body.uib #marco button,
 html body.uib #marco [role=button],
@@ -2356,9 +2356,154 @@ html body.uib footer#firma-casa{
 html body footer#firma-casa a{color:inherit;text-decoration:none}
 html body footer#firma-casa a:hover,html body footer#firma-casa a:focus-visible{text-decoration:underline}
 
+/* ---------- pantalla «Girá el celular» (móvil en vertical) ---------- */
+@keyframes uibGirarCel{
+  0%, 18%{transform:rotate(0deg)}
+  48%, 72%{transform:rotate(-90deg)}
+  92%, 100%{transform:rotate(0deg)}
+}
+#uib-girar{
+  position:fixed; inset:0 0 30px 0; z-index:90;
+  background:radial-gradient(circle at 50% 42%, #131b2c 0%, var(--noche0) 72%);
+  display:flex; align-items:center; justify-content:center;
+  padding:24px;
+}
+#uib-girar[hidden]{display:none !important}
+.uib-girar-caja{
+  width:min(90vw, 310px);
+  padding:26px 22px 24px;
+  background:rgba(12, 16, 28, .94);
+  border:2px solid var(--ambar);
+  box-shadow:0 0 0 4px rgba(5,6,12,.9), 0 12px 32px rgba(0,0,0,.72);
+  display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px;
+}
+.uib-girar-ico{
+  width:48px; height:72px;
+  image-rendering:pixelated; image-rendering:crisp-edges;
+  display:block;
+  animation:uibGirarCel 2.8s ease-in-out infinite;
+}
+.uib-girar-tit{
+  margin:0;
+  font-family:var(--fuente);
+  font-size:21px; font-variant:small-caps; letter-spacing:.08em;
+  color:var(--llama); font-weight:normal;
+}
+.uib-girar-txt{
+  margin:0;
+  font-family:var(--fuente);
+  font-size:15px; line-height:1.45;
+  color:var(--hueso);
+}
+.uib-girar-btn{
+  margin-top:4px;
+  min-height:44px; padding:8px 18px;
+  background:#EAE4D3 !important; color:#1A1610 !important;
+  border:2px solid var(--ambar) !important;
+  font-family:var(--fuente); font-size:14px; font-variant:small-caps; letter-spacing:.06em;
+  font-weight:bold; cursor:pointer;
+}
+html body.uib.uib-girar-on{overflow:hidden !important; height:100dvh !important}
+html body.uib.uib-girar-on #marco{visibility:hidden}
+html body.uib.uib-girar-on footer#firma-casa{
+  position:fixed; left:0; right:0; bottom:0; z-index:95;
+  display:block !important; height:30px; line-height:30px;
+}
+
+/* ---------- modo celular horizontal (body.uib.celu-h) ---------- */
+html body.uib.celu-h{
+  height:100dvh; min-height:0; overflow:hidden;
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+  box-sizing:border-box;
+}
+html body.uib.celu-h footer#firma-casa{
+  height:18px; line-height:18px;
+  font-size:10px !important;
+}
+html body.uib.celu-h #marco #franja #botones button{
+  min-height:36px; padding:0 2px !important;
+}
+html body.uib.celu-h #marco #franja #botones button .et{
+  font-size:var(--fse); letter-spacing:.02em;
+}
+html body.uib.celu-h #marco #sonido#sonido{
+  right:calc(3 * var(--u)) !important;
+  top:calc(var(--escH) + 2 * var(--u)) !important;
+}
+html body.uib.celu-h #marco #bSon{
+  min-width:34px; min-height:34px; padding:2px;
+}
+html body.uib.celu-h #marco #escena > #panel{
+  left:6% !important; right:auto !important;
+  width:88% !important; max-width:none !important;
+  bottom:4px !important;
+  max-height:calc(var(--escH) - 8px) !important;
+  overflow-y:auto !important; -webkit-overflow-scrolling:touch;
+  padding:10px 18px 10px 26px !important;
+}
+html body.uib.celu-h #marco #escena.duelo > #panel{
+  left:27% !important; width:71% !important;
+}
+html body.uib.celu-h #marco #pcuerpo{
+  font-size:var(--fs) !important; line-height:1.36 !important;
+}
+html body.uib.celu-h #marco #pacciones ul.ops button,
+html body.uib.celu-h #marco #pacciones .acciones button.uib-op-btn{
+  min-height:38px !important;
+  font-size:var(--fs) !important; line-height:1.28 !important;
+  padding:4px 8px !important;
+}
+html body.uib.celu-h #marco #pacciones .acciones button:not(.uib-op-btn){
+  min-height:38px !important; padding:0 10px !important;
+}
+html body.uib.celu-h #marco #cuadernoCaja,
+html body.uib.celu-h #marco #inventarioCaja,
+html body.uib.celu-h #marco #transcripcion{
+  left:4% !important; width:92% !important;
+  top:4px !important; height:calc(var(--escH) - 8px) !important;
+  overflow-y:auto !important; -webkit-overflow-scrolling:touch;
+}
+html body.uib.celu-h #marco #pantalla.portada{
+  padding:4px 10px !important;
+}
+html body.uib.celu-h #marco #pantalla.portada #portada{
+  max-height:calc(100dvh - 76px) !important;
+}
+html body.uib.celu-h #marco #pantalla.portada #portada .uib-portada-marco{
+  width:min(100%, calc((100dvh - 104px) * 1120 / 701)) !important;
+}
+html body.uib.celu-h #marco #pantalla.portada #firma{
+  margin:3px 0 0 !important; font-size:11px !important;
+}
+html body.uib.celu-h #marco #pantalla.portada .uib-hoja-pant{
+  margin-top:6px !important; padding:4px 16px !important;
+}
+html body.uib.celu-h #marco #pantalla.portada .acciones{
+  gap:1.5em !important;
+}
+html body.uib.celu-h #marco #pantalla.portada .acciones button{
+  min-height:36px !important; font-size:14px !important;
+}
+html body.uib.celu-h #marco #pantalla:not(.portada){
+  overflow-y:auto !important; -webkit-overflow-scrolling:touch;
+  justify-content:flex-start !important;
+  padding:10px 14px !important;
+}
+html body.uib.celu-h #marco #pantalla:not(.portada) .uib-hoja-pant{
+  width:min(92%, 600px) !important;
+  margin:auto !important;
+  padding:12px 18px !important;
+  font-size:14px !important; line-height:1.38 !important;
+}
+html body.uib.celu-h #uib-aviso{
+  top:4px !important; font-size:12px !important; padding:4px 8px !important;
+}
+
 @media (prefers-reduced-motion:reduce){
   html body.uib #marco #panel{animation:none}
   html body.uib #marco #botones button canvas.uib-spr{transition:none}
+  .uib-girar-ico{animation:none}
 }
 
 </style>
@@ -14164,12 +14309,12 @@ var UIB = (function () {
   var bMirar, bCuad, bInv, bHist, bMenu, bSon, cordura, marcas;
   var cvManos, cvVelo, cvMadera;
 
-  var S = 4, U = 4, celu = false, vw = 1366, vh = 768;
+  var S = 4, U = 4, celu = false, celuH = false, girarOn = false, vw = 1366, vh = 768;
   var NIB = '', URL_MARCA = {};
   var manoNorm = null, manoFoco = null, manoActiva = null, manoVisto = null;
   var manosCajas = [];
   var flechaDer = null, flechaDerAct = null, flechaIzq = null, flechaIzqAct = null;
-  var avisoEl = null, avisoTxt = null, avisoBtn = null;
+  var avisoEl = null, avisoTxt = null, avisoBtn = null, girarEl = null;
   var tVela = 0, alzadaOn = false, alzadaTimer = null;
   var iniciado = false, pisoIdx = 0;
 
@@ -14274,9 +14419,11 @@ var UIB = (function () {
     var terr = (E && E.terrenoVisible) ? Math.max(0, Math.min(1, (E.terreno || 0) / 100)) : 0;
     var luces;
     if (!celu) {
+      var xsH = [4, 34, 69, 111, 266];
       for (var j = 0; j < BOTONES_MESA.length; j++) {
         var b = BOTONES_MESA[j];
-        b.el.style.left = (b.x * U) + 'px';
+        var bx = celuH ? xsH[j] : b.x;
+        b.el.style.left = (bx * U) + 'px';
         b.el.style.top = (b.y * U) + 'px';
         b.el.style.width = '';
       }
@@ -14570,7 +14717,7 @@ var UIB = (function () {
     }
     cv.width = spr.width; cv.height = spr.height;
     cv.getContext('2d').drawImage(spr, 0, 0);
-    var k = Math.max(3, celu ? 3 : U * 0.9);
+    var k = celuH ? Math.max(1.5, U * 0.92) : Math.max(3, celu ? 3 : U * 0.9);
     cv.style.width = (spr.width * k) + 'px';
     cv.style.height = (spr.height * k) + 'px';
   }
@@ -14749,26 +14896,34 @@ var UIB = (function () {
 
   function escalar(repaginar) {
     if (!iniciado) return;
+    var vv = window.visualViewport;
     var cw = document.documentElement.clientWidth || window.innerWidth;
     var ch = document.documentElement.clientHeight || window.innerHeight;
-    vw = Math.min(window.innerWidth, cw);
-    vh = Math.min(window.innerHeight, ch);
-    celu = vw < 700;
-    var pie = 30;
-    if (!celu) {
-      S = Math.min(vw / 320, (vh - pie) / (180 + 28));
-      if (S < 1) S = 1;
-      U = S;
-    } else {
-      S = vw / 320;
-      U = 2;
-    }
-    body.classList.toggle('celu', celu);
+    vw = Math.round(vv ? Math.min(vv.width, cw) : Math.min(window.innerWidth, cw));
+    vh = Math.round(vv ? Math.min(vv.height, ch) : Math.min(window.innerHeight, ch));
+
+    // Detectar celular / dispositivo táctil: en vertical pide girar; en horizontal usa layout horizontal optimizado
+    var esTactil = (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches)
+      || ('ontouchstart' in window && Math.min(vw, vh) <= 560);
+    girarOn = esTactil && vh > vw;
+    celuH = (esTactil && vw >= vh && vh <= 560) || (!esTactil && vw > vh && vh <= 480);
+    celu = false;
+
+    var pie = celuH ? 18 : 30;
+    S = Math.min(vw / 320, Math.max(180, vh - pie) / (180 + 28));
+    if (S < 1) S = 1;
+    U = S;
+
+    body.classList.toggle('celu', false);
+    body.classList.toggle('celu-h', celuH);
+    body.classList.toggle('uib-girar-on', girarOn);
+    if (girarEl) girarEl.hidden = !girarOn;
+
     var st = document.documentElement.style;
     st.setProperty('--s', S + 'px');
     st.setProperty('--u', U + 'px');
-    var fs = celu ? 17 : Math.max(17, Math.round(4.1 * U));
-    var fse = celu ? 14 : Math.max(13, Math.round(2.9 * U));
+    var fs = celuH ? Math.max(14, Math.min(16, Math.round(vh * 0.041))) : Math.max(17, Math.round(4.1 * U));
+    var fse = celuH ? Math.max(10, Math.min(12, Math.round(5.6 * U))) : Math.max(13, Math.round(2.9 * U));
     st.setProperty('--fs', fs + 'px');
     st.setProperty('--fse', fse + 'px');
 
@@ -14912,6 +15067,87 @@ var UIB = (function () {
     avisoEl.appendChild(avisoBtn);
     avisoEl.appendChild(avisoCerrar);
     escena.appendChild(avisoEl);
+
+    // Aviso de orientación horizontal obligatoria para celulares en vertical
+    girarEl = document.createElement('div');
+    girarEl.id = 'uib-girar';
+    girarEl.setAttribute('role', 'dialog');
+    girarEl.setAttribute('aria-modal', 'true');
+    girarEl.setAttribute('aria-label', 'Girá el celular');
+    girarEl.hidden = true;
+    var gCaja = document.createElement('div');
+    gCaja.className = 'uib-girar-caja';
+    var gIcono = mesaNuevo(16, 24);
+    gIcono.className = 'uib-girar-ico';
+    gIcono.setAttribute('aria-hidden', 'true');
+    (function () {
+      var mapaCel = [
+        '..aaaaaaaaaaaa..',
+        '.a############a.',
+        '.a#bbbbbbbbbb#a.',
+        '.a#b........b#a.',
+        '.a#b..cccc..b#a.',
+        '.a#b.c....c.b#a.',
+        '.a#b.c.dd.c.b#a.',
+        '.a#b.c.dd.c.b#a.',
+        '.a#b.c....c.b#a.',
+        '.a#b..cccc..b#a.',
+        '.a#b........b#a.',
+        '.a#b........b#a.',
+        '.a#b.eeeeee.b#a.',
+        '.a#b........b#a.',
+        '.a#b.eeeeee.b#a.',
+        '.a#b........b#a.',
+        '.a#b........b#a.',
+        '.a#bbbbbbbbbb#a.',
+        '.a############a.',
+        '.a#####aa#####a.',
+        '.a############a.',
+        '..aaaaaaaaaaaa..'
+      ];
+      mesaMapa(gIcono.getContext('2d'), 0, 1, mapaCel, {
+        a: C.ambar, '#': '#141926', b: '#2b3954', c: C.llama, d: '#FFE59A', e: C.hueso
+      });
+    })();
+    var gTit = document.createElement('h2');
+    gTit.className = 'uib-girar-tit';
+    gTit.textContent = 'Girá el celular';
+    var gTxt = document.createElement('p');
+    gTxt.className = 'uib-girar-txt';
+    gTxt.textContent = 'El Edificio se juega en horizontal para ver bien la sala y tocar los objetos sin esfuerzo.';
+    gCaja.appendChild(gIcono);
+    gCaja.appendChild(gTit);
+    gCaja.appendChild(gTxt);
+    // Botón opcional de pantalla completa + bloqueo horizontal en navegadores que lo permiten (Android Chrome)
+    if (document.documentElement && typeof document.documentElement.requestFullscreen === 'function') {
+      var gBtn = document.createElement('button');
+      gBtn.type = 'button';
+      gBtn.className = 'uib-girar-btn';
+      gBtn.textContent = 'Pantalla completa horizontal';
+      gBtn.addEventListener('click', function () {
+        try {
+          var pr = document.documentElement.requestFullscreen();
+          if (pr && typeof pr.then === 'function') {
+            pr.then(function () {
+              if (screen.orientation && typeof screen.orientation.lock === 'function') {
+                screen.orientation.lock('landscape').catch(function () {});
+              }
+            }).catch(function () {});
+          }
+        } catch (_e) {}
+      });
+      gCaja.appendChild(gBtn);
+    }
+    girarEl.appendChild(gCaja);
+    body.appendChild(girarEl);
+
+    window.addEventListener('orientationchange', function () {
+      setTimeout(function () { escalar(true); }, 120);
+      setTimeout(function () { escalar(true); }, 360);
+    });
+    if (window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
+      window.visualViewport.addEventListener('resize', function () { escalar(true); });
+    }
 
     BOTONES_MESA = [
       { el: bMirar, x: 6, y: 1, texto: function () { return 'Mirar'; }, spr: function () { return mesaSprSenalador(!!(E && E.mirar)); } },
